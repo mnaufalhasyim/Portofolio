@@ -1,6 +1,6 @@
 import type { IconType } from 'react-icons'
 import { HiCodeBracket, HiServerStack, HiSparkles } from 'react-icons/hi2'
-import { SiClaude, SiCss3, SiOpenai, SiHtml5, SiJavascript, SiLaravel, SiPhp, SiReact, SiTailwindcss } from 'react-icons/si'
+import { SiClaude, SiCss3, SiOpenai, SiHtml5, SiExpress, SiJavascript, SiNodedotjs, SiReact, SiTailwindcss } from 'react-icons/si'
 
 const groups: { title: string; icon: IconType; items: { name: string; icon: IconType; color: string }[] }[] = [
   {
@@ -18,8 +18,8 @@ const groups: { title: string; icon: IconType; items: { name: string; icon: Icon
     title: 'Backend Dev',
     icon: HiServerStack,
     items: [
-      { name: 'PHP', icon: SiPhp, color: '#777BB4' },
-      { name: 'Laravel', icon: SiLaravel, color: '#FF2D20' },
+      { name: 'Node.js', icon: SiNodedotjs, color: '#5FA04E' },
+      { name: 'Express.js', icon: SiExpress, color: '#18181B' },
     ],
   },
   {

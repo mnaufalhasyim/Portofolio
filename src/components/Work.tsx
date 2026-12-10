@@ -9,8 +9,8 @@ const projects = [
     img: trucarbon,
     title: 'TruCarbon',
     label: 'Magang · PT Tata Informasi Asia',
-    desc: 'Platform dekarbonisasi untuk membantu perusahaan memantau emisi dan target keberlanjutan. Saya ikut mengembangkan dashboard ESG, endpoint API di backend, fitur langganan klien di panel admin, serta tampilan responsif website profilnya.',
-    topics: ['React', 'Express.js', 'Dashboard ESG', 'Responsive'],
+    desc: 'Platform dekarbonisasi untuk membantu perusahaan memantau emisi dan target keberlanjutan. Saya ikut mengembangkan dashboard ESG dengan React, membangun endpoint API di backend Express.js (Node.js), menambahkan fitur langganan klien di panel admin, serta membuat tampilan website profilnya responsif.',
+    topics: ['React', 'Express.js', 'Node.js', 'Dashboard ESG'],
   },
   {
     img: samara,

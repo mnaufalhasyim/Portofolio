@@ -9,7 +9,7 @@ const About = () => {
           <h2 data-reveal className="text-3xl font-bold sm:text-4xl lg:text-5xl">About Me</h2>
           <div className="mt-6 max-w-prose space-y-4 text-base leading-relaxed text-muted lg:text-lg">
             <p>
-              Saya <span className="text-ink">Muhammad Naufal Hasyim</span>, seorang Full-Stack Web Developer dengan gelar S1 Teknik Informatika dan passion yang mendalam di bidang pengembangan aplikasi web. Saya memiliki keterampilan kuat dalam JavaScript, serta berpengalaman menggunakan React.js untuk pengembangan front-end dan Laravel untuk back-end.
+              Saya <span className="text-ink">Muhammad Naufal Hasyim</span>, seorang Full-Stack Web Developer dengan gelar S1 Teknik Informatika dan passion yang mendalam di bidang pengembangan aplikasi web. Saya memiliki keterampilan kuat dalam JavaScript, serta berpengalaman menggunakan React.js untuk pengembangan front-end dan Express.js (Node.js) untuk back-end.
             </p>
             <p>
               Dalam bekerja, saya memanfaatkan AI seperti <span className="text-ink">Claude</span> dan <span className="text-ink">ChatGPT</span> sebagai partner pengembangan, mulai dari merancang fitur, menulis dan me-review kode, hingga mencari penyebab bug. Setiap hasilnya tetap saya pahami dan uji sendiri, sehingga pengembangan jadi lebih cepat tanpa mengorbankan kualitas.

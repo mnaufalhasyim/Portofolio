@@ -52,7 +52,7 @@ const Hero = () => {
           </span>
         </h1>
         <p data-reveal className="mt-6 max-w-xl text-lg leading-relaxed text-muted lg:text-xl">
-          Saya Muhammad Naufal Hasyim, seorang Full-Stack Web Developer dengan keahlian di JavaScript, React.js, dan Laravel. Dengan bantuan AI seperti Claude dan ChatGPT, saya membangun solusi web scalable lebih cepat untuk mendukung kebutuhan bisnis Anda.
+          Saya Muhammad Naufal Hasyim, seorang Full-Stack Web Developer dengan keahlian di JavaScript, React.js, dan Express.js. Dengan bantuan AI seperti Claude dan ChatGPT, saya membangun solusi web scalable lebih cepat untuk mendukung kebutuhan bisnis Anda.
         </p>
         <div data-reveal className="mt-8 flex flex-wrap gap-3">
           {/* <a href="/" className="btn-ghost">Download CV</a> */}
