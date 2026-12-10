@@ -20,7 +20,8 @@ function App() {
     <>
     <Navbar/>
     <SideRails/>
-    <main>
+    {/* overflow-x-clip: kanvas lanyard boleh melebar tanpa memunculkan scroll samping */}
+    <main className="overflow-x-clip">
       <Hero/>
       <Skill/>
       <About/>

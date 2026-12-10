@@ -1,28 +1,44 @@
+import { lazy, Suspense } from 'react'
 import { TypeAnimation } from 'react-type-animation'
 import { HiArrowRight } from 'react-icons/hi2'
-import photo from '../assets/image/naufal-hero-2.jpg'
+import cardFront from '../assets/lanyard/card-front.jpg'
+import cardBack from '../assets/lanyard/card-back.jpg'
+import band from '../assets/lanyard/band.jpg'
+
+// three.js berat (~150 KB gzip) → dimuat terpisah agar halaman tetap cepat terbuka
+const Lanyard = lazy(() => import('./Lanyard'))
 
 const Hero = () => {
   return (
     <section id="top" className="container-page grid items-center gap-10 pb-12 pt-10 sm:pt-16 md:grid-cols-[2fr_3fr] md:gap-16 md:pb-16">
-      <div className="relative mx-auto w-56 sm:w-72 md:w-80">
-        <div aria-hidden className="absolute -inset-4 rounded-full bg-primary-color opacity-25 blur-2xl" />
-        <div className="relative rounded-full bg-primary-color p-1">
-          <div className="relative aspect-square overflow-hidden rounded-full border-4 border-canvas">
-            <div data-parallax className="absolute inset-x-0 -inset-y-[6%] md:-inset-y-[10%]">
-              <img
-                src={photo}
-                alt="Foto Muhammad Naufal Hasyim"
-                width={250}
-                height={250}
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </div>
+      {/* Kartu ID 3D tergantung dari atas — bisa ditarik, diklik untuk dibalik */}
+      <div className="relative -mt-10 h-[420px] self-start sm:-mt-16 sm:h-[520px] md:h-[600px]">
+        {/* Kanvas dibuat lebih luas dari kolomnya supaya kartu tidak terpotong saat berayun */}
+        <div
+          role="img"
+          aria-label="Kartu identitas Naufal Hasyim, Full-Stack Web Developer"
+          className="absolute -bottom-24 top-0 -inset-x-5 sm:-inset-x-8 md:-inset-x-32"
+        >
+          <Suspense fallback={null}>
+            <Lanyard
+              frontImage={cardFront}
+              backImage={cardBack}
+              strapImage={band}
+              cardColor="#ffffff"
+              finish="glossy"
+              cornerRadius={0.3}
+              size={0.5}
+              anchor="center"
+              strapLength={0.38}
+              strapColor="#2563EB"
+              strapWidth={0.65}
+              metal="silver"
+            />
+          </Suspense>
         </div>
       </div>
 
-      <div>
+      <div className="relative z-10">
         <p data-reveal className="eyebrow">Full-Stack Web Developer</p>
         <h1 data-reveal className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
           <span className="primary-color">I'm a</span>
