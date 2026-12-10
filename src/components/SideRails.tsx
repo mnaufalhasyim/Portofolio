@@ -12,7 +12,7 @@ const sections = [
 ]
 
 const socials = [
-  { href: 'https://github.com/Luzzardd', label: 'GitHub', icon: SiGithub },
+  { href: 'https://github.com/mnaufalhasyim', label: 'GitHub', icon: SiGithub },
   { href: 'mailto:mnaufalhasyim112@gmail.com', label: 'Email', icon: HiOutlineEnvelope },
 ]
 
