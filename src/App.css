@@ -2,14 +2,132 @@
 @tailwind components;
 @tailwind utilities;
 
-.primary-color {
-  @apply text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-pink-600  inline-block;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-canvas text-body antialiased;
+  }
+
+  /* Tekstur latar: pola titik diam di belakang (konten melayang di atasnya) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgb(161 161 170 / 0.55) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Sorotan cursor (dibuat oleh src/motion.ts): cahaya biru + titik latar jadi biru di sekitar cursor */
+  .cursor-spot {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background-image:
+      radial-gradient(rgb(37 99 235 / 0.9) 1.5px, transparent 1.5px),
+      radial-gradient(26rem circle at var(--mx) var(--my), rgb(37 99 235 / 0.2), transparent 70%);
+    background-size: 22px 22px, auto;
+    -webkit-mask-image: radial-gradient(22rem circle at var(--mx) var(--my), #000 0%, transparent 70%);
+    mask-image: radial-gradient(22rem circle at var(--mx) var(--my), #000 0%, transparent 70%);
+  }
+
+  .cursor-spot.is-on {
+    opacity: 1;
+  }
+
+  /* Cahaya biru lembut yang ikut ter-scroll */
+  main {
+    background-image:
+      radial-gradient(42rem 32rem at 0% 0%, rgb(37 99 235 / 0.13), transparent 70%),
+      radial-gradient(38rem 30rem at 100% 30%, rgb(37 99 235 / 0.10), transparent 70%),
+      radial-gradient(40rem 30rem at 0% 68%, rgb(37 99 235 / 0.10), transparent 70%),
+      radial-gradient(36rem 26rem at 100% 95%, rgb(37 99 235 / 0.09), transparent 70%);
+    background-repeat: no-repeat;
+  }
+
+  h1, h2, h3 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+
+  /* Efek gerak — hanya aktif setelah src/motion.ts menambah class .motion */
+  html.motion {
+    scroll-behavior: auto;
+  }
+
+  .motion [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 0.7s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .motion [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .motion [data-parallax] {
+    will-change: transform;
+  }
+
+  ::selection {
+    @apply bg-accent-soft text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas;
+  }
 }
 
-body {
-  background-color: black;
-}
+@layer components {
+  .primary-color {
+    @apply text-accent inline-block;
+  }
 
-.bg-primary-color {
-  @apply bg-gradient-to-r from-orange-400 to-pink-600  inline-block;
+  .bg-primary-color {
+    @apply bg-accent;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply scroll-mt-16 py-12 sm:py-16;
+  }
+
+  .eyebrow {
+    @apply mb-3 font-display text-sm font-semibold tracking-[0.2em] text-accent;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-sm;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary-color px-6 font-semibold text-white shadow-md shadow-accent/20 transition hover:bg-accent-strong active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-surface px-6 font-semibold text-ink transition-colors hover:border-zinc-400 hover:bg-zinc-100;
+  }
 }

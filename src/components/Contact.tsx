@@ -1,44 +1,44 @@
+const field =
+  'w-full rounded-lg border border-line bg-canvas px-4 py-3 text-ink placeholder:text-zinc-400 transition-colors focus:border-accent focus:outline-none'
+const label = 'mb-2 block font-medium text-body'
+
 const Contact = () => {
   return (
-    <div className="max-w-[1200px] mx-auto bg-black sm:py-20 p-5" id="work">
-        <div className="text-center">
-            <h2 className="text-4xl font-bold leading-tight primary-color"> Contact Me</h2>
+    <section id="contact" className="section border-t border-line">
+      <div className="container-page grid gap-10 md:grid-cols-[2fr_3fr]">
+        <div>
+          <p data-reveal className="eyebrow">06</p>
+          <h2 data-reveal className="text-3xl font-bold sm:text-4xl lg:text-5xl">Contact Me</h2>
+          <p className="mt-4 max-w-sm text-lg text-muted">
+            Punya project atau tawaran kerja sama? Kirim pesan, atau email langsung ke{' '}
+            <a href="mailto:mnaufalhasyim112@gmail.com" className="text-accent underline-offset-4 hover:underline">
+              mnaufalhasyim112@gmail.com
+            </a>
+            .
+          </p>
         </div>
-        <div className="max-w-[800px] mx-auto">
-            <div className="mt-6 bg-[#161616] rounded-xl">
-                <div className="p-10">
-                    <form action="#" method="POST">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
-                            <div>
-                                <div className="mt-2.5  relative">
-                                    <input type="text" name="name" id="" placeholder="Your Name" 
-                                    className="bg-[#161616] w-full px-4 py-4 text-gray-400 placeholder:-gray-400 border border-gray-700 rounded-md focus:outline-none focus:border-pink-600"/>
-                                </div>
-                            </div>
-                            <div>
-                                <div className="mt-2.5  relative">
-                                        <input type="text" name="email" id="" placeholder="Your Email" 
-                                        className="bg-[#161616] w-full px-4 py-4 text-gray-400 placeholder:-gray-400 border border-gray-700 rounded-md focus:outline-none focus:border-pink-600"/>
-                                    </div>
-                                </div>
-                            </div> 
-                            <div>
-                                <div className="mt-2.5  relative">
-                                        <input type="text" name="message" id="" placeholder="Your Message" 
-                                        className="bg-[#161616] w-full px-4 py-4 text-gray-400 placeholder:-gray-400 border border-gray-700 rounded-md focus:outline-none focus:border-pink-600"/>
-                                </div>
-                            </div>
-                            <div className="sm:col-span-2">
-                                <button type="submit"
-                                        className="text-xl w-full p-4 mt-2 font-semibold text-white bg-primary-color rounded-md">
-                                    Send
-                                </button>
-                            </div>
-                    </form>
-                </div>
+
+        <form data-reveal action="#" method="POST" className="card p-6 sm:p-8">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="contact-name" className={label}>Name</label>
+              <input type="text" name="name" id="contact-name" placeholder="Your Name" autoComplete="name" className={field} />
             </div>
-        </div>
-    </div>
+            <div>
+              <label htmlFor="contact-email" className={label}>Email</label>
+              <input type="email" name="email" id="contact-email" placeholder="you@email.com" autoComplete="email" className={field} />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="contact-message" className={label}>Message</label>
+              <textarea name="message" id="contact-message" rows={5} placeholder="Your Message" className={`${field} resize-y`} />
+            </div>
+          </div>
+          <button type="submit" className="btn-primary mt-6 w-full text-lg">
+            Send
+          </button>
+        </form>
+      </div>
+    </section>
   )
 }
 

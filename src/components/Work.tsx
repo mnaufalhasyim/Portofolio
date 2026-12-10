@@ -1,60 +1,80 @@
-import sapiq from '../assets/image/sapiq.svg'
 import pi from '../assets/image/pi.svg'
-import traf from '../assets/image/tafo.svg'
+import samara from '../assets/image/samara-aqiqah.jpg'
+import trafoindoPm from '../assets/image/trafoindo-login.jpg'
+import trucarbon from '../assets/image/trucarbon.jpg'
+
+// Tambah project baru di sini. Kalau sudah di-deploy, tambahkan link live.
+const projects = [
+  {
+    img: trucarbon,
+    title: 'TruCarbon',
+    label: 'Magang · PT Tata Informasi Asia',
+    desc: 'Platform dekarbonisasi untuk membantu perusahaan memantau emisi dan target keberlanjutan. Saya ikut mengembangkan dashboard ESG, endpoint API di backend, fitur langganan klien di panel admin, serta tampilan responsif website profilnya.',
+    topics: ['React', 'Express.js', 'Dashboard ESG', 'Responsive'],
+  },
+  {
+    img: samara,
+    title: 'Samara Aqiqah',
+    label: 'Website Penjualan',
+    desc: 'Website penjualan hewan qurban dan aqiqah, lengkap dengan program Tabungan Kurban dan pemesanan langsung lewat WhatsApp.',
+    topics: ['Layanan Aqiqah', 'Tabungan Kurban', 'Pemesanan via WhatsApp'],
+  },
+  {
+    img: trafoindoPm,
+    title: 'Project Management System',
+    label: 'Magang · PT Trafoindo Prima Perkasa',
+    desc: 'Aplikasi internal berbasis Laravel untuk memantau project servis trafo: progres milestone, termin pembayaran, biaya produksi, kegiatan operasional teknisi, hingga approval.',
+    topics: ['Laravel', 'Milestone & Progres', 'Termin Pembayaran', 'Approval'],
+  },
+  {
+    img: pi,
+    title: 'Media Pembelajaran Anak Usia Dini',
+    label: 'Penulisan Ilmiah',
+    desc: 'Media pembelajaran interaktif untuk membantu anak usia dini belajar sambil bermain, dibuat sebagai Penulisan Ilmiah.',
+    topics: ['Mengenal Warna', 'Berhitung', 'Mengenal Hewan'],
+  },
+]
+
 const Work = () => {
   return (
+    <section id="work" className="section border-t border-line">
+      <div className="container-page">
+        <p data-reveal className="eyebrow">05</p>
+        <h2 data-reveal className="text-3xl font-bold sm:text-4xl lg:text-5xl">Work</h2>
+        <p data-reveal className="mt-3 text-lg text-muted">Check out some of my recent work</p>
 
-    <div className="max-w-[1200px] mx-auto p-5" id="work">
-        <div className="pb-8">
-            <p className="text-4xl font-bold mb-3 primary-color">Work</p>
-            <p className="text-gray-400">Check out some of my recent work</p>
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p) => (
+            <article key={p.title} data-reveal className="group card flex flex-col overflow-hidden">
+              <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-zinc-100">
+                <div data-parallax className="absolute inset-x-0 -inset-y-[6%] md:-inset-y-[10%]">
+                  <img
+                    src={p.img}
+                    alt={`Tampilan ${p.title}`}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <span className="w-fit rounded-full border border-accent-line bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">
+                  {p.label}
+                </span>
+                <h3 className="mt-3 text-xl font-semibold">{p.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.desc}</p>
+                <ul className="mt-4 flex flex-wrap gap-1.5">
+                  {p.topics.map((t) => (
+                    <li key={t} className="rounded-md border border-line bg-canvas px-2.5 py-1 text-sm text-body">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
         </div>
-        
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4">
-    <div className="transform transition-transform duration-300 hover:scale-105 overflow-hidden shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div h-[200px] bg-cover relative">
-        <img src={sapiq} alt="Project 1" className="w-full h-full object-cover" />
-        <div className='opacity-0 group-hover:opacity-90 bg-[gray]/70 absolute inset-0 flex flex-col justify-center items-center'>
-            <span className='text-2xl font-bold text-white tracking-wider'></span>
-            <div className='pt-8 text-center'>
-                <a href="/">
-                    <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 text-bold text-lg'>
-                        Live
-                    </button>
-                </a>
-            </div>
-        </div>
-    </div>
-    <div className="transform transition-transform duration-300 hover:scale-105 overflow-hidden shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div h-[200px] bg-cover relative">
-        <img src={traf} alt="Project 2" className="w-full h-full object-cover" />
-        <div className='opacity-0 group-hover:opacity-90 bg-[gray]/70 absolute inset-0 flex flex-col justify-center items-center'>
-            <span className='text-2xl font-bold text-white tracking-wider'></span>
-            <div className='pt-8 text-center'>
-                <a href="/">
-                    <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 text-bold text-lg'>
-                        Live
-                    </button>
-                </a>
-            </div>
-        </div>
-    </div>
-    <div className="transform transition-transform duration-300 hover:scale-105 overflow-hidden shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div h-[200px] bg-cover relative">
-        <img src={pi} alt="Project 3" className="w-full h-full object-cover" />
-        <div className='opacity-0 group-hover:opacity-90 bg-[gray]/70 absolute inset-0 flex flex-col justify-center items-center'>
-            <span className='text-2xl font-bold text-white tracking-wider'></span>
-            <div className='pt-8 text-center'>
-                <a href="/">
-                    <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 text-bold text-lg'>
-                        Live
-                    </button>
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
-
-            
-</div> 
-
+      </div>
+    </section>
   )
 }
 

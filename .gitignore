@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Screenshot tes Playwright (bisa berisi halaman sensitif)
+.playwright-mcp/
+src/assets/image/trafoindo-pm.jpg
