@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { SiGithub } from 'react-icons/si'
+import { SiGithub, SiLeetcode, SiLinkedin } from 'react-icons/si'
 import { HiOutlineEnvelope } from 'react-icons/hi2'
 
 const sections = [
@@ -13,6 +13,8 @@ const sections = [
 
 const socials = [
   { href: 'https://github.com/mnaufalhasyim', label: 'GitHub', icon: SiGithub },
+  { href: 'https://www.linkedin.com/in/muhammad-naufal-hasyim-67908241a/', label: 'LinkedIn', icon: SiLinkedin },
+  { href: 'https://leetcode.com/u/mnaufalhasyim/', label: 'LeetCode', icon: SiLeetcode },
   { href: 'mailto:mnaufalhasyim112@gmail.com', label: 'Email', icon: HiOutlineEnvelope },
 ]
 
@@ -35,7 +37,7 @@ const SideRails = () => {
 
   return (
     <>
-      <ul className="fixed bottom-0 left-8 z-20 hidden flex-col items-center gap-2 min-[1400px]:flex">
+      <ul className="fixed bottom-0 left-10 z-20 hidden flex-col items-center gap-2 min-[1440px]:flex 2xl:left-14 2xl:gap-2.5">
         {socials.map(({ href, label, icon: Icon }) => (
           <li key={label}>
             <a
@@ -44,9 +46,9 @@ const SideRails = () => {
               title={label}
               target={href.startsWith('http') ? '_blank' : undefined}
               rel="noreferrer"
-              className="grid size-11 place-items-center rounded-full border border-line bg-surface text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white"
+              className="grid size-12 place-items-center rounded-full 2xl:size-14 border border-line bg-surface text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white"
             >
-              <Icon aria-hidden size={20} />
+              <Icon aria-hidden className="size-[22px] 2xl:size-[26px]" />
             </a>
           </li>
         ))}
