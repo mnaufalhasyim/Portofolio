@@ -4,11 +4,13 @@ import { HiArrowRight } from 'react-icons/hi2'
 import cardFront from '../assets/lanyard/card-front.jpg'
 import cardBack from '../assets/lanyard/card-back.jpg'
 import band from '../assets/lanyard/band.jpg'
+import { useT } from '../i18n'
 
 // three.js berat (~150 KB gzip) → dimuat terpisah agar halaman tetap cepat terbuka
 const Lanyard = lazy(() => import('./Lanyard'))
 
 const Hero = () => {
+  const t = useT()
   // Kartu 3D butuh browser (WebGL), jadi baru dimuat setelah teks tampil
   const [showCard, setShowCard] = useState(false)
   useEffect(() => setShowCard(true), [])
@@ -20,7 +22,7 @@ const Hero = () => {
         {/* Kanvas dibuat lebih luas dari kolomnya supaya kartu tidak terpotong saat berayun */}
         <div
           role="img"
-          aria-label="Kartu identitas Naufal Hasyim, Full-Stack Web Developer"
+          aria-label={t('ID card of Naufal Hasyim, Full-Stack Web Developer', 'Kartu identitas Naufal Hasyim, Full-Stack Web Developer')}
           className="absolute -bottom-24 top-0 -inset-x-5 sm:-inset-x-8 md:-inset-x-32"
         >
           {showCard && <Suspense fallback={null}>
@@ -48,7 +50,7 @@ const Hero = () => {
           Muhammad Naufal Hasyim
         </h1>
         <p data-reveal className="mt-3 min-h-[1.4em] font-display text-2xl font-semibold text-ink sm:text-3xl">
-          <span className="primary-color">I'm a</span>{' '}
+          <span className="primary-color">{t("I'm a", 'Saya')}</span>{' '}
           <TypeAnimation
             sequence={['Frontend Dev', 1000, 'Backend Dev', 1000]}
             wrapper="span"
@@ -58,14 +60,17 @@ const Hero = () => {
           />
         </p>
         <p data-reveal className="mt-6 max-w-xl text-lg leading-relaxed text-muted lg:text-xl">
-          Saya Muhammad Naufal Hasyim, seorang Full-Stack Web Developer dengan keahlian di JavaScript, React.js, dan Express.js. Dengan bantuan AI seperti Claude dan ChatGPT, saya membangun solusi web scalable lebih cepat untuk mendukung kebutuhan bisnis Anda.
+          {t(
+            "I'm Muhammad Naufal Hasyim, a Full-Stack Web Developer skilled in JavaScript, React.js, and Express.js. With the help of AI tools like Claude and ChatGPT, I build scalable web solutions faster to support your business needs.",
+            'Saya Muhammad Naufal Hasyim, seorang Full-Stack Web Developer dengan keahlian di JavaScript, React.js, dan Express.js. Dengan bantuan AI seperti Claude dan ChatGPT, saya membangun solusi web scalable lebih cepat untuk mendukung kebutuhan bisnis Anda.',
+          )}
         </p>
         <div data-reveal className="mt-8 flex flex-wrap gap-3">
           {/* <a href="/" className="btn-ghost">Download CV</a> */}
           <a href="#contact" className="btn-primary">
-            Contact <HiArrowRight aria-hidden />
+            {t('Contact', 'Hubungi Saya')} <HiArrowRight aria-hidden />
           </a>
-          <a href="#about" className="btn-ghost">Tentang Saya</a>
+          <a href="#about" className="btn-ghost">{t('About Me', 'Tentang Saya')}</a>
         </div>
       </div>
     </section>

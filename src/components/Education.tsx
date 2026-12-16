@@ -1,40 +1,43 @@
 import { HiAcademicCap, HiBookOpen, HiCheckBadge } from 'react-icons/hi2'
+import { useT, type T } from '../i18n'
 
-const groups = [
+const getGroups = (t: T) => [
   {
-    title: 'Pendidikan',
+    title: t('Education', 'Pendidikan'),
     icon: HiAcademicCap,
     items: [
-      { name: 'Universitas Gunadarma', detail: 'S1 Teknik Informatika', period: '2020 – 2025' },
+      { name: 'Universitas Gunadarma', detail: t("Bachelor's Degree in Informatics Engineering", 'S1 Teknik Informatika'), period: '2020 – 2025' },
     ],
   },
   {
-    title: 'Pelatihan',
+    title: t('Training', 'Pelatihan'),
     icon: HiBookOpen,
     items: [
-      { name: 'Purwadhika Digital Technology School', detail: 'Full Stack Web Developer', period: 'Okt 2024 – Feb 2025' },
+      { name: 'Purwadhika Digital Technology School', detail: 'Full Stack Web Developer', period: t('Oct 2024 – Feb 2025', 'Okt 2024 – Feb 2025') },
       { name: 'PT Arkatama Multi Solusindo', detail: 'Full Stack Web Developer · Kampus Merdeka', period: 'Feb 2023 – Jun 2023' },
     ],
   },
   {
-    title: 'Sertifikasi',
+    title: t('Certification', 'Sertifikasi'),
     icon: HiCheckBadge,
     items: [
       { name: 'Junior Web Developer', detail: 'LSP Teknologi Digital – BNSP', period: 'Jul 2023' },
-      { name: 'Desain Grafis', detail: 'LSP Teknologi Digital – BNSP', period: 'Jul 2024' },
+      { name: t('Graphic Design', 'Desain Grafis'), detail: 'LSP Teknologi Digital – BNSP', period: 'Jul 2024' },
     ],
   },
 ]
 
 const Education = () => {
+  const t = useT()
+
   return (
     <section id="education" className="section border-t border-line">
       <div className="container-page">
         <p data-reveal className="eyebrow">04</p>
-        <h2 data-reveal className="text-3xl font-bold sm:text-4xl lg:text-5xl">Education & Certification</h2>
+        <h2 data-reveal className="text-3xl font-bold sm:text-4xl lg:text-5xl">{t('Education & Certification', 'Pendidikan & Sertifikasi')}</h2>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {groups.map(({ title, icon: Icon, items }) => (
+          {getGroups(t).map(({ title, icon: Icon, items }) => (
             <div key={title} data-reveal className="card relative overflow-hidden p-6">
               <Icon aria-hidden className="pointer-events-none absolute -bottom-6 -right-6 size-32 text-accent/[0.10]" />
               <div className="flex items-center gap-3">

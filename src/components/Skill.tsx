@@ -1,6 +1,7 @@
 import type { IconType } from 'react-icons'
 import { HiCodeBracket, HiServerStack, HiSparkles } from 'react-icons/hi2'
 import { SiClaude, SiCss3, SiOpenai, SiHtml5, SiExpress, SiJavascript, SiNodedotjs, SiReact, SiTailwindcss } from 'react-icons/si'
+import { useT } from '../i18n'
 
 const groups: { title: string; icon: IconType; items: { name: string; icon: IconType; color: string }[] }[] = [
   {
@@ -33,11 +34,12 @@ const groups: { title: string; icon: IconType; items: { name: string; icon: Icon
 ]
 
 const Skill = () => {
+  const t = useT()
   return (
     <section id="skill" className="section border-t border-line">
       <div className="container-page">
         <p data-reveal className="eyebrow">01</p>
-        <h2 data-reveal className="text-3xl font-bold sm:text-4xl lg:text-5xl">My Skill</h2>
+        <h2 data-reveal className="text-3xl font-bold sm:text-4xl lg:text-5xl">{t('My Skills', 'Keahlian Saya')}</h2>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
           {groups.map(({ title, icon: GroupIcon, items }) => (

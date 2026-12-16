@@ -1,29 +1,32 @@
 import { HiBriefcase, HiCalendar } from 'react-icons/hi2'
+import { useT, type T } from '../i18n'
 
-const jobs = [
+const getJobs = (t: T) => [
   {
     period: 'Jun 2025 – Nov 2025',
     role: 'Full Stack Web Developer Intern',
     company: 'PT Tata Informasi Asia',
   },
   {
-    period: 'Agu 2023 – Des 2023',
+    period: t('Aug 2023 – Dec 2023', 'Agu 2023 – Des 2023'),
     role: 'Full Stack Web Developer Intern',
     company: 'PT Trafoindo Prima Perkasa',
     program: 'Kampus Merdeka',
-    desc: 'Sebagai PIC dalam project pembuatan website.',
+    desc: t('Person in charge (PIC) of a website development project.', 'Sebagai PIC dalam project pembuatan website.'),
   },
 ]
 
 const Experience = () => {
+  const t = useT()
+
   return (
     <section id="experience" className="section border-t border-line">
       <div className="container-page">
         <p data-reveal className="eyebrow">03</p>
-        <h2 data-reveal className="text-3xl font-bold sm:text-4xl lg:text-5xl">Experience</h2>
+        <h2 data-reveal className="text-3xl font-bold sm:text-4xl lg:text-5xl">{t('Experience', 'Pengalaman')}</h2>
 
         <ol className="mt-10 space-y-4">
-          {jobs.map((j, i) => (
+          {getJobs(t).map((j, i) => (
             <li
               key={j.company}
               data-reveal

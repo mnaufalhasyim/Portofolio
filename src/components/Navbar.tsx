@@ -1,12 +1,38 @@
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { HiBars3, HiXMark } from 'react-icons/hi2'
+import { LangContext, useT, type T } from '../i18n'
 
-const links = [
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#work', label: 'Work' },
-  { href: '#contact', label: 'Contact' },
+const getLinks = (t: T) => [
+  { href: '#about', label: t('About', 'Tentang') },
+  { href: '#experience', label: t('Experience', 'Pengalaman') },
+  { href: '#work', label: t('Work', 'Project') },
+  { href: '#contact', label: t('Contact', 'Kontak') },
 ]
+
+const LangSwitch = () => {
+  const lang = useContext(LangContext)
+  const t = useT()
+  const option = (code: 'en' | 'id', href: string, name: string) => (
+    <a
+      href={href}
+      hrefLang={code}
+      lang={code}
+      aria-label={name}
+      aria-current={lang === code ? 'true' : undefined}
+      className={`grid h-9 w-10 place-items-center rounded-md font-display text-sm font-bold transition-colors ${
+        lang === code ? 'bg-accent text-white' : 'text-body hover:text-accent'
+      }`}
+    >
+      {code.toUpperCase()}
+    </a>
+  )
+  return (
+    <div role="group" aria-label={t('Language', 'Bahasa')} className="flex rounded-lg border border-line bg-surface p-0.5">
+      {option('en', '/', 'English')}
+      {option('id', '/id/', 'Bahasa Indonesia')}
+    </div>
+  )
+}
 
 const Logo = () => (
   <span className="flex items-center gap-2.5">
@@ -19,14 +45,16 @@ const Logo = () => (
 
 const Navbar = () => {
   const [nav, setNav] = useState(false)
+  const t = useT()
+  const links = getLinks(t)
 
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur">
         <nav className="container-page flex h-16 items-center justify-between">
-          <a href="#top" aria-label="Naufal Hasyim — ke atas"><Logo /></a>
+          <a href="#top" aria-label={t('Naufal Hasyim — back to top', 'Naufal Hasyim — ke atas')}><Logo /></a>
 
-          <ul className="hidden gap-1 md:flex">
+          <ul className="ml-auto mr-4 hidden gap-1 md:flex">
             {links.map((l) => (
               <li key={l.href}>
                 <a
@@ -39,16 +67,19 @@ const Navbar = () => {
             ))}
           </ul>
 
+          <div className="flex items-center gap-2">
+          <LangSwitch />
           <button
             type="button"
             onClick={() => setNav(!nav)}
-            aria-label={nav ? 'Tutup menu' : 'Buka menu'}
+            aria-label={nav ? t('Close menu', 'Tutup menu') : t('Open menu', 'Buka menu')}
             aria-expanded={nav}
             aria-controls="mobile-menu"
             className="-mr-2 grid size-11 place-items-center rounded-md text-body md:hidden"
           >
             {nav ? <HiXMark size={24} /> : <HiBars3 size={24} />}
           </button>
+          </div>
         </nav>
       </header>
 

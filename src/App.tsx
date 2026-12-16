@@ -9,15 +9,16 @@ import Navbar from './components/Navbar'
 import SideRails from './components/SideRails'
 import Skill from './components/Skill'
 import Work from './components/Work'
+import { LangContext, type Lang } from './i18n'
 import { initMotion } from './motion'
 
 
-function App() {
+function App({ lang }: { lang: Lang }) {
   useEffect(() => initMotion(), [])
 
 
   return (
-    <>
+    <LangContext.Provider value={lang}>
     <Navbar/>
     <SideRails/>
     {/* overflow-x-clip: kanvas lanyard boleh melebar tanpa memunculkan scroll samping */}
@@ -30,7 +31,7 @@ function App() {
       <Work/>
       <Contact/>
     </main>
-    </>
+    </LangContext.Provider>
   )
 }
 
