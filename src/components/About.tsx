@@ -1,4 +1,4 @@
-import about from '../assets/image/WhatsApp Image 2024-12-12 at 23.37.03.jpeg'
+import about from '../assets/image/muhammad-naufal-hasyim.webp'
 
 const About = () => {
   return (

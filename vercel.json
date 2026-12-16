@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "portofolio-three-tan.vercel.app" }],
+      "destination": "https://www.mnaufalhasyim.my.id/:path*",
+      "permanent": true
+    }
+  ]
+}

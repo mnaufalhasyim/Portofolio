@@ -1,7 +1,7 @@
 import pi from '../assets/image/pi.svg'
-import samara from '../assets/image/samara-aqiqah.jpg'
-import trafoindoPm from '../assets/image/trafoindo-login.jpg'
-import trucarbon from '../assets/image/trucarbon.jpg'
+import samara from '../assets/image/samara-aqiqah.webp'
+import trafoindoPm from '../assets/image/trafoindo-login.webp'
+import trucarbon from '../assets/image/trucarbon.webp'
 
 // Tambah project baru di sini. Kalau sudah di-deploy, tambahkan link live.
 const projects = [

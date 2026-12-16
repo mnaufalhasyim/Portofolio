@@ -11,6 +11,11 @@ export function initMotion() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {}
 
   const root = document.documentElement
+
+  // Yang sudah terlihat saat dibuka jangan disembunyikan lagi, supaya tidak berkedip
+  for (const el of document.querySelectorAll('[data-reveal]')) {
+    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-visible')
+  }
   root.classList.add('motion')
 
   const lenis = new Lenis({ autoRaf: true })

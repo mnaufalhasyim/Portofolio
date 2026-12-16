@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { TypeAnimation } from 'react-type-animation'
 import { HiArrowRight } from 'react-icons/hi2'
 import cardFront from '../assets/lanyard/card-front.jpg'
@@ -9,6 +9,10 @@ import band from '../assets/lanyard/band.jpg'
 const Lanyard = lazy(() => import('./Lanyard'))
 
 const Hero = () => {
+  // Kartu 3D butuh browser (WebGL), jadi baru dimuat setelah teks tampil
+  const [showCard, setShowCard] = useState(false)
+  useEffect(() => setShowCard(true), [])
+
   return (
     <section id="top" className="container-page grid items-center gap-10 pb-12 pt-10 sm:pt-16 md:grid-cols-[2fr_3fr] md:gap-16 md:pb-16">
       {/* Kartu ID 3D tergantung dari atas — bisa ditarik, diklik untuk dibalik */}
@@ -19,7 +23,7 @@ const Hero = () => {
           aria-label="Kartu identitas Naufal Hasyim, Full-Stack Web Developer"
           className="absolute -bottom-24 top-0 -inset-x-5 sm:-inset-x-8 md:-inset-x-32"
         >
-          <Suspense fallback={null}>
+          {showCard && <Suspense fallback={null}>
             <Lanyard
               frontImage={cardFront}
               backImage={cardBack}
@@ -34,23 +38,25 @@ const Hero = () => {
               strapWidth={0.65}
               metal="silver"
             />
-          </Suspense>
+          </Suspense>}
         </div>
       </div>
 
       <div className="relative z-10">
         <p data-reveal className="eyebrow">Full-Stack Web Developer</p>
         <h1 data-reveal className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-          <span className="primary-color">I'm a</span>
-          <span className="block min-h-[1.2em]">
-            <TypeAnimation
-              sequence={['Frontend Dev', 1000, 'Backend Dev', 1000]}
-              wrapper="span"
-              speed={50}
-              repeat={Infinity}
-            />
-          </span>
+          Muhammad Naufal Hasyim
         </h1>
+        <p data-reveal className="mt-3 min-h-[1.4em] font-display text-2xl font-semibold text-ink sm:text-3xl">
+          <span className="primary-color">I'm a</span>{' '}
+          <TypeAnimation
+            sequence={['Frontend Dev', 1000, 'Backend Dev', 1000]}
+            wrapper="span"
+            speed={50}
+            repeat={Infinity}
+            preRenderFirstString
+          />
+        </p>
         <p data-reveal className="mt-6 max-w-xl text-lg leading-relaxed text-muted lg:text-xl">
           Saya Muhammad Naufal Hasyim, seorang Full-Stack Web Developer dengan keahlian di JavaScript, React.js, dan Express.js. Dengan bantuan AI seperti Claude dan ChatGPT, saya membangun solusi web scalable lebih cepat untuk mendukung kebutuhan bisnis Anda.
         </p>
