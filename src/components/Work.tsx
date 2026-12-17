@@ -1,3 +1,5 @@
+import juruRapiEn from '../assets/image/juru-rapi-en.webp'
+import juruRapiId from '../assets/image/juru-rapi-id.webp'
 import pi from '../assets/image/pi.svg'
 import samara from '../assets/image/samara-aqiqah.webp'
 import trafoindoPm from '../assets/image/trafoindo-login.webp'
@@ -6,6 +8,16 @@ import { useT, type T } from '../i18n'
 
 // Tambah project baru di sini. Kalau sudah di-deploy, tambahkan link live.
 const getProjects = (t: T) => [
+  {
+    img: t(juruRapiEn, juruRapiId),
+    title: 'Juru Rapi',
+    label: t('Freelance · Service Website', 'Freelance · Website Jasa'),
+    desc: t(
+      'The website for my freelance service, which builds websites, chat bots, and apps for small businesses. The layered scenery is drawn entirely in code, moves with the scroll, and changes color with the time of day. Available in Indonesian and English.',
+      'Website untuk jasa freelance saya: pembuatan website, bot balas chat otomatis, dan aplikasi untuk UMKM. Pemandangannya digambar dengan kode, bergerak mengikuti scroll, dan warnanya berganti sesuai jam pengunjung. Tersedia dalam bahasa Indonesia dan Inggris.',
+    ),
+    topics: ['Astro', 'TypeScript', 'Parallax', t('Bilingual', 'Dua Bahasa')],
+  },
   {
     img: trucarbon,
     title: 'TruCarbon',
